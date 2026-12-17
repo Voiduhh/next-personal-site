@@ -131,24 +131,56 @@ function RepositoryCard({ repository }: { repository: Repository }) {
       target="_blank"
       rel="noreferrer"
     >
-      {projectIcon ? (
-        <Image
-          className="repo-project-icon"
-          src={projectIcon}
-          alt={`${repository.name} project icon`}
-          width={96}
-          height={96}
-          unoptimized
-        />
-      ) : null}
-      <strong>{repository.name}</strong>
+      <div className="repo-title-row">
+        {projectIcon ? (
+          <Image
+            className="repo-project-icon"
+            src={projectIcon}
+            alt={`${repository.name} project icon`}
+            width={96}
+            height={96}
+            unoptimized
+          />
+        ) : null}
+        <strong>{repository.name}</strong>
+      </div>
       {repository.description ? (
         <span>{repository.description}</span>
       ) : (
         <span>No description.</span>
       )}
       <small className="repo-meta">
-        <span className="repo-language">
+        <span
+          className="repo-language"
+          onPointerMove={(event) => {
+            if (event.pointerType === "touch") return;
+            const bounds = event.currentTarget.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width;
+            const y = (event.clientY - bounds.top) / bounds.height;
+            event.currentTarget.style.setProperty(
+              "--tag-rotate-x",
+              `${(0.5 - y) * 10}deg`,
+            );
+            event.currentTarget.style.setProperty(
+              "--tag-rotate-y",
+              `${(x - 0.5) * 12}deg`,
+            );
+            event.currentTarget.style.setProperty(
+              "--tag-glint-x",
+              `${x * 100}%`,
+            );
+            event.currentTarget.style.setProperty(
+              "--tag-glint-y",
+              `${y * 100}%`,
+            );
+          }}
+          onPointerLeave={(event) => {
+            event.currentTarget.style.setProperty("--tag-rotate-x", "0deg");
+            event.currentTarget.style.setProperty("--tag-rotate-y", "0deg");
+            event.currentTarget.style.setProperty("--tag-glint-x", "50%");
+            event.currentTarget.style.setProperty("--tag-glint-y", "50%");
+          }}
+        >
           <LanguageIcon language={repository.language} />
           <span>{repository.language || "Other"}</span>
         </span>

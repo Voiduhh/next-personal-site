@@ -295,31 +295,11 @@ html[data-theme="dark"] .theme-toggle {
   max-width: 390px;
   padding: 20px 22px 22px;
   border: 5px solid var(--ink);
+  box-sizing: border-box;
   background: rgba(255, 248, 223, 0.75);
   backdrop-filter: blur(3px);
   box-shadow: 10px 10px 0 var(--ink);
   image-rendering: pixelated;
-}
-
-.stop-card::before,
-.stop-card::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: var(--sun);
-  border: 3px solid var(--ink);
-}
-
-.stop-card::before {
-  top: -5px;
-  right: 22px;
-}
-
-.stop-card::after {
-  right: -5px;
-  bottom: 22px;
-  background: var(--orange);
 }
 
 .stop-card p {
@@ -509,27 +489,36 @@ html[data-theme="dark"] .theme-toggle {
 }
 
 .projects-stack {
-  width: min(760px, 86vw);
+  width: 390px;
+  max-width: 86vw;
   display: grid;
   justify-items: end;
   gap: 18px;
   pointer-events: auto;
+  box-sizing: border-box;
 }
 
 .projects-stack > .stop-card {
-  max-width: 390px;
+  width: 100%;
   justify-self: end;
+  box-sizing: border-box;
 }
 
 .github-projects {
   width: 100%;
   display: grid;
-  justify-items: end;
+  justify-self: end;
+  justify-items: stretch;
   gap: 12px;
+  box-sizing: border-box;
 }
 
 .repo-grid {
   width: 100%;
+  grid-template-columns: 1fr;
+  justify-self: end;
+  margin: 0;
+  justify-content: stretch;
 }
 
 .github-profile-link {
@@ -569,19 +558,24 @@ html[data-theme="dark"] .theme-toggle {
 
 .repo-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
+  justify-content: end;
+  justify-items: stretch;
   gap: 18px;
-  max-height: 42vh;
-  overflow-y: auto;
-  padding: 4px 8px 8px 4px;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 .repo-card {
   position: relative;
   display: grid;
   gap: 6px;
+  width: 100%;
   min-height: 105px;
   padding: 16px 18px 18px;
+  box-sizing: border-box;
   color: var(--ink);
   background: rgba(255, 248, 223, 0.75);
   border: 5px solid var(--ink);
@@ -590,39 +584,18 @@ html[data-theme="dark"] .theme-toggle {
   text-decoration: none;
 }
 
-.repo-card::before,
-.repo-card::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border: 3px solid var(--ink);
-  background: var(--sun);
-}
-
-.repo-card::before {
-  top: -5px;
-  right: 22px;
-}
-
-.repo-card::after {
-  right: -5px;
-  bottom: 22px;
-  background: var(--orange);
-}
-
 .repo-card strong {
   overflow-wrap: anywhere;
   font-family: var(--font-pixelify-sans), monospace;
-  font-size: 22px;
-  line-height: 0.95;
+  font-size: 28px;
+  line-height: 1;
   letter-spacing: -0.04em;
   text-shadow: 2px 2px 0 #c8d4c8;
 }
 
 .repo-project-icon {
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   image-rendering: pixelated;
   border: 3px solid var(--ink);
@@ -630,11 +603,22 @@ html[data-theme="dark"] .theme-toggle {
   box-shadow: 4px 4px 0 rgba(23, 36, 58, 0.65);
 }
 
+.repo-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.repo-title-row strong {
+  min-width: 0;
+}
+
 .repo-card span {
   color: var(--ink);
   font-family: var(--font-pixelify-sans), monospace;
-  font-size: 11px;
-  line-height: 1.35;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .repo-card small {
@@ -652,9 +636,62 @@ html[data-theme="dark"] .theme-toggle {
 }
 
 .repo-language {
+  --tag-rotate-x: 0deg;
+  --tag-rotate-y: 0deg;
+  --tag-glint-x: 50%;
+  --tag-glint-y: 50%;
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  overflow: hidden;
+  padding: 3px 5px;
+  border: 2px solid var(--ink);
+  background: #fffdf4;
+  transform:
+    perspective(380px)
+    rotateX(var(--tag-rotate-x))
+    rotateY(var(--tag-rotate-y))
+    translateY(0);
+  transform-origin: 50% 70%;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  will-change: transform;
+}
+
+.repo-language::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle 42px at var(--tag-glint-x) var(--tag-glint-y),
+      rgba(255, 255, 255, 0.78),
+      rgba(255, 255, 255, 0) 70%
+    );
+  transition: opacity 140ms ease;
+}
+
+.repo-language:hover {
+  z-index: 2;
+  transform:
+    perspective(380px)
+    rotateX(var(--tag-rotate-x))
+    rotateY(var(--tag-rotate-y))
+    translateY(-7px)
+    scale(1.09);
+  box-shadow: 6px 8px 0 var(--ink);
+}
+
+.repo-language:hover::after {
+  opacity: 1;
+}
+
+.repo-language > * {
+  position: relative;
+  z-index: 1;
 }
 
 .language-icon,
@@ -723,6 +760,6 @@ html[data-theme="dark"] .theme-toggle {
 
   .repo-grid {
     grid-template-columns: 1fr;
-    max-height: 38vh;
+    max-height: none;
   }
 }
