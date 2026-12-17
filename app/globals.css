@@ -27,6 +27,17 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-pixelify-sans), "Courier New", monospace;
+  cursor: url("/16_cursor_32.png") 2 2, auto;
+}
+
+a,
+button,
+[role="button"],
+input,
+textarea,
+select,
+label {
+  cursor: url("/16_cursor_32.png") 2 2, pointer;
 }
 
 .pixel-smoke {
@@ -342,6 +353,120 @@ html[data-theme="dark"] .theme-toggle {
   text-transform: none;
 }
 
+.pixel-card {
+  --card-glint-x: 50%;
+  --card-glint-y: 50%;
+  pointer-events: auto;
+}
+
+.pixel-card-glint {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle 130px at var(--card-glint-x) var(--card-glint-y),
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0) 72%
+    );
+  transition: opacity 160ms ease;
+}
+
+.pixel-card:hover .pixel-card-glint {
+  opacity: 1;
+}
+
+.example-tags li {
+  --tag-rotate-x: 0deg;
+  --tag-rotate-y: 0deg;
+  --tag-glint-x: 50%;
+  --tag-glint-y: 50%;
+  position: relative;
+  overflow: hidden;
+  transform:
+    perspective(380px)
+    rotateX(var(--tag-rotate-x))
+    rotateY(var(--tag-rotate-y))
+    translateY(0);
+  transform-style: preserve-3d;
+  transform-origin: 50% 70%;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  will-change: transform;
+}
+
+.example-tags li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle 42px at var(--tag-glint-x) var(--tag-glint-y),
+      rgba(255, 255, 255, 0.78),
+      rgba(255, 255, 255, 0) 70%
+    );
+  transition: opacity 140ms ease;
+}
+
+.example-tags li:hover,
+.example-tags li:focus-visible {
+  z-index: 2;
+  transform:
+    perspective(380px)
+    rotateX(var(--tag-rotate-x))
+    rotateY(var(--tag-rotate-y))
+    translateY(-7px)
+    scale(1.09);
+  box-shadow: 6px 8px 0 var(--ink);
+  outline: none;
+}
+
+.example-tags li:hover::after,
+.example-tags li:focus-visible::after {
+  opacity: 1;
+}
+
+.example-tags li > span {
+  position: relative;
+  z-index: 1;
+}
+
+.example-tags .skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.example-tags .skill-tag img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.skills-card {
+  width: min(390px, 92%);
+  justify-self: end;
+}
+
+@media (pointer: coarse) {
+  .example-tags li {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .example-tags li,
+  .example-tags li:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
 .about-stack {
   display: grid;
   width: min(390px, 86vw);
@@ -386,17 +511,25 @@ html[data-theme="dark"] .theme-toggle {
 .projects-stack {
   width: min(760px, 86vw);
   display: grid;
+  justify-items: end;
   gap: 18px;
   pointer-events: auto;
 }
 
 .projects-stack > .stop-card {
   max-width: 390px;
+  justify-self: end;
 }
 
 .github-projects {
+  width: 100%;
   display: grid;
+  justify-items: end;
   gap: 12px;
+}
+
+.repo-grid {
+  width: 100%;
 }
 
 .github-profile-link {
@@ -485,6 +618,16 @@ html[data-theme="dark"] .theme-toggle {
   line-height: 0.95;
   letter-spacing: -0.04em;
   text-shadow: 2px 2px 0 #c8d4c8;
+}
+
+.repo-project-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border: 3px solid var(--ink);
+  background: rgba(255, 253, 244, 0.72);
+  box-shadow: 4px 4px 0 rgba(23, 36, 58, 0.65);
 }
 
 .repo-card span {

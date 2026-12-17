@@ -23,11 +23,59 @@ export default function JourneyPage() {
             className="personal-card"
           />
           <PixelCard
-            eyebrow="Example"
+            eyebrow="Present"
             title="Currently exploring"
-            description="Creative front-end development, accessible interfaces, and small interactive worlds."
+            description="Full-stack development, UI systems, and creative web experiences."
             tags={["Front-end", "UI systems", "Creative web"]}
             className="example-card"
+          />
+          <PixelCard
+            eyebrow="Skills"
+            title="Languages & tools"
+            description="A few technologies I've worked with."
+            tags={[
+              {
+                label: "Unity",
+                iconSrc: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unity/unity-original.svg",
+                iconAlt: "Unity",
+              },
+              {
+                label: "JavaScript",
+                iconSrc: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+                iconAlt: "JavaScript",
+              },
+              {
+                label: "HTML",
+                iconSrc: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+                iconAlt: "HTML",
+              },
+              {
+                label: "CSS",
+                iconSrc: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+                iconAlt: "CSS",
+              },
+              {
+                label: "Appian",
+                iconSrc: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/appian.svg",
+                iconAlt: "Appian",
+              },
+              {
+                label: "TypeScript",
+                iconSrc: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+                iconAlt: "TypeScript",
+              },
+              {
+                label: "C#",
+                iconSrc: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
+                iconAlt: "C sharp",
+              },
+              {
+                label: "Python",
+                iconSrc: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+                iconAlt: "Python",
+              },
+            ]}
+            className="example-card skills-card"
           />
         </div>
       </section>
@@ -76,8 +124,8 @@ export default function JourneyPage() {
           eyebrow="Contact me"
           title="Let's talk."
           description={
-            <a className="contact-link" href="mailto:hello@example.com">
-              hello@example.com
+            <a className="contact-link" href="mailto:jpik98@yahoo.com">
+              jpik98@yahoo.com
             </a>
           }
           className="personal-card"

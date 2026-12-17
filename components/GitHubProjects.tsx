@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Repository = {
   id: number;
@@ -11,6 +11,7 @@ type Repository = {
   language: string | null;
   stargazers_count: number;
   fork: boolean;
+  default_branch: string;
 };
 
 const languageIcons: Record<string, string> = {
@@ -54,6 +55,108 @@ function LanguageIcon({ language }: { language: string | null }) {
       height={24}
       unoptimized
     />
+  );
+}
+
+const projectIconExtensions = [
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".gif",
+  ".svg",
+];
+
+function RepositoryCard({ repository }: { repository: Repository }) {
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  const [projectIcon, setProjectIcon] = useState<string | null>(null);
+  const [iconRequested, setIconRequested] = useState(false);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || iconRequested) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setIconRequested(true);
+        observer.disconnect();
+      },
+      { rootMargin: "200px" },
+    );
+
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [iconRequested]);
+
+  useEffect(() => {
+    if (!iconRequested) return;
+
+    const loadProjectIcon = async () => {
+      try {
+        const response = await fetch(
+          `https://api.github.com/repos/voiduhh/${repository.name}/contents?ref=${encodeURIComponent(repository.default_branch)}`,
+          { headers: { Accept: "application/vnd.github+json" } },
+        );
+        if (!response.ok) return;
+
+        const entries = (await response.json()) as Array<{
+          name: string;
+          download_url: string | null;
+        }>;
+        const icon = entries.find((entry) => {
+          const lowerName = entry.name.toLowerCase();
+          return (
+            lowerName.startsWith("project_icon") &&
+            projectIconExtensions.some((extension) =>
+              lowerName.endsWith(extension),
+            )
+          );
+        });
+
+        if (icon?.download_url) setProjectIcon(icon.download_url);
+      } catch {
+        // Repositories without a root project_icon simply omit the preview.
+      }
+    };
+
+    loadProjectIcon();
+  }, [iconRequested, repository.default_branch, repository.name]);
+
+  return (
+    <a
+      ref={cardRef}
+      className="repo-card"
+      href={repository.html_url}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {projectIcon ? (
+        <Image
+          className="repo-project-icon"
+          src={projectIcon}
+          alt={`${repository.name} project icon`}
+          width={96}
+          height={96}
+          unoptimized
+        />
+      ) : null}
+      <strong>{repository.name}</strong>
+      {repository.description ? (
+        <span>{repository.description}</span>
+      ) : (
+        <span>No description.</span>
+      )}
+      <small className="repo-meta">
+        <span className="repo-language">
+          <LanguageIcon language={repository.language} />
+          <span>{repository.language || "Other"}</span>
+        </span>
+        {repository.stargazers_count > 0
+          ? ` · ★ ${repository.stargazers_count}`
+          : ""}
+      </small>
+    </a>
   );
 }
 
@@ -101,29 +204,7 @@ export default function GitHubProjects() {
       {status === "ready" ? (
         <div className="repo-grid">
           {repositories.map((repository) => (
-            <a
-              key={repository.id}
-              className="repo-card"
-              href={repository.html_url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <strong>{repository.name}</strong>
-              {repository.description ? (
-                <span>{repository.description}</span>
-              ) : (
-                <span>No description.</span>
-              )}
-              <small className="repo-meta">
-                <span className="repo-language">
-                  <LanguageIcon language={repository.language} />
-                  <span>{repository.language || "Other"}</span>
-                </span>
-                {repository.stargazers_count > 0
-                  ? ` · ★ ${repository.stargazers_count}`
-                  : ""}
-              </small>
-            </a>
+            <RepositoryCard key={repository.id} repository={repository} />
           ))}
         </div>
       ) : null}
