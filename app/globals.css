@@ -855,6 +855,12 @@ html[data-theme="dark"] .github-status {
 }
 
 @media (max-width: 640px) {
+  .journey-page {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+  }
+
   .pixel-navbar-inner {
     padding-inline: 12px;
   }
@@ -883,6 +889,7 @@ html[data-theme="dark"] .github-status {
   }
 
   .journey-stop {
+    flex: 0 0 auto;
     height: auto;
     min-height: 100svh;
     padding-inline: 18px;
@@ -911,10 +918,28 @@ html[data-theme="dark"] .github-status {
 
   .about-stack,
   .projects-stack {
-    width: min(390px, 86vw);
+    width: min(390px, calc(100vw - 36px));
+  }
+
+  .example-card,
+  .skills-card,
+  .projects-stack > .stop-card,
+  .github-projects,
+  .repo-grid {
+    justify-self: start;
+  }
+
+  .example-card,
+  .skills-card {
+    width: 100%;
+  }
+
+  .projects-stack > .stop-card {
+    width: 100%;
   }
 
   .pixel-footer {
+    margin-top: auto;
     align-items: flex-start;
     flex-direction: column;
     gap: 14px;
