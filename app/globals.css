@@ -671,7 +671,7 @@ html[data-theme="dark"] .github-status {
 .repo-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: 150px;
+  grid-auto-rows: minmax(150px, auto);
   justify-content: end;
   justify-items: stretch;
   gap: 18px;
@@ -686,6 +686,7 @@ html[data-theme="dark"] .github-status {
   display: grid;
   gap: 6px;
   width: 100%;
+  min-width: 0;
   min-height: 0;
   padding: 16px 18px 18px;
   box-sizing: border-box;
@@ -695,6 +696,10 @@ html[data-theme="dark"] .github-status {
   box-shadow: 10px 10px 0 var(--ink);
   backdrop-filter: blur(3px);
   text-decoration: none;
+}
+
+.repo-card > span {
+  overflow-wrap: anywhere;
 }
 
 .repo-grid .repo-card:nth-child(1) {
