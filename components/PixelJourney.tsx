@@ -11,6 +11,8 @@ export default function PixelJourney() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressRef = useRef(0);
   const imageRef = useRef<HTMLImageElement | null>(null);
+  const stableScaleRef = useRef(0);
+  const lastWidthRef = useRef(0);
 
   useEffect(() => {
     const syncTheme = () => {
@@ -88,13 +90,23 @@ export default function PixelJourney() {
       context.filter = "none";
       context.globalAlpha = 1;
 
-      const scale = Math.min(
-        Math.max(
-          width / image.naturalWidth,
-          height / image.naturalHeight,
-        ),
-        1.25,
-      );
+      const calculateScale = () =>
+        Math.min(
+          Math.max(
+            width / image.naturalWidth,
+            height / image.naturalHeight,
+          ),
+          1.25,
+        );
+      let scale = calculateScale();
+
+      if (width <= 640) {
+        if (lastWidthRef.current !== width) {
+          lastWidthRef.current = width;
+          stableScaleRef.current = scale;
+        }
+        scale = stableScaleRef.current;
+      }
       const drawWidth = image.naturalWidth * scale;
       const drawHeight = image.naturalHeight * scale;
       const x = (width - drawWidth) / 2;
