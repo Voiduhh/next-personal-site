@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Pixelify_Sans } from "next/font/google";
 import Navbar from "../components/Navbar";
-import PixelCursor from "../components/PixelCursor";
 import "./globals.css";
 
 const pixelifySans = Pixelify_Sans({
@@ -22,7 +21,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${pixelifySans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <PixelCursor />
         <Navbar />
         {children}
       </body>

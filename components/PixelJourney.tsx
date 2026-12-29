@@ -96,7 +96,10 @@ export default function PixelJourney() {
 
     const scheduleDraw = () => requestAnimationFrame(draw);
     image.onload = scheduleDraw;
-    image.src = theme === "dark" ? "/night_version.webp" : "/Untitled.webp";
+    image.src =
+      theme === "dark"
+        ? "/pixel_lake_ohara_night.png"
+        : "/pixel_lake_ohara.png";
     window.addEventListener("resize", scheduleDraw);
 
     const scrollDraw = () => requestAnimationFrame(draw);

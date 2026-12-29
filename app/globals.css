@@ -40,34 +40,12 @@ label {
   cursor: url("/16_cursor_32.png") 2 2, pointer;
 }
 
-.pixel-smoke {
-  position: fixed;
-  z-index: 100;
-  left: 0;
-  top: 0;
-  width: 9px;
-  height: 9px;
-  pointer-events: none;
-  background: rgba(255, 248, 223, 0.92);
-  box-shadow:
-    9px 3px 0 rgba(202, 221, 216, 0.72),
-    3px 9px 0 rgba(255, 248, 223, 0.48),
-    -6px 5px 0 rgba(202, 221, 216, 0.42);
-  image-rendering: pixelated;
-}
-
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .pixel-smoke {
-    display: none;
-  }
-}
-
 html {
   scroll-behavior: smooth;
 }
 
 .journey-page {
-  height: 300vh;
+  min-height: 300vh;
   position: relative;
   overflow: clip;
 }
@@ -213,6 +191,87 @@ html[data-theme="dark"] .theme-toggle {
   box-shadow: 3px 3px 0 #090d20;
 }
 
+html[data-theme="dark"] .pixel-footer {
+  color: #d8eef0;
+  background: rgba(26, 49, 88, 0.94);
+  border-top-color: #090d20;
+}
+
+html[data-theme="dark"] .pixel-footer a:hover,
+html[data-theme="dark"] .pixel-footer a:focus-visible {
+  color: #d69a53;
+}
+
+html[data-theme="dark"] .stop-card,
+html[data-theme="dark"] .repo-card {
+  color: #d8eef0;
+  background: rgba(41, 79, 120, 0.92);
+  border-color: #090d20;
+  box-shadow: 10px 10px 0 #090d20;
+}
+
+html[data-theme="dark"] .stop-card p {
+  color: #d69a53;
+}
+
+html[data-theme="dark"] .stop-card h1,
+html[data-theme="dark"] .stop-card h2,
+html[data-theme="dark"] .repo-card strong {
+  color: #d8eef0;
+  text-shadow: 3px 3px 0 #090d20;
+}
+
+html[data-theme="dark"] .pixel-card .card-copy,
+html[data-theme="dark"] .repo-card span,
+html[data-theme="dark"] .repo-card small,
+html[data-theme="dark"] .github-inline-link,
+html[data-theme="dark"] .contact-link {
+  color: #d8eef0;
+}
+
+html[data-theme="dark"] .example-tags li,
+html[data-theme="dark"] .repo-language {
+  color: #d8eef0;
+  background: #294f78;
+  border-color: #090d20;
+  box-shadow: 3px 3px 0 #090d20;
+}
+
+html[data-theme="dark"] .example-tags li:hover,
+html[data-theme="dark"] .example-tags li:focus-visible,
+html[data-theme="dark"] .repo-language:hover {
+  box-shadow: 6px 8px 0 #090d20;
+}
+
+html[data-theme="dark"] .github-profile-link {
+  color: #d8eef0;
+  background: #090d20;
+  border-color: #090d20;
+  box-shadow: 4px 4px 0 #5f91ad;
+}
+
+html[data-theme="dark"] .github-profile-link img,
+html[data-theme="dark"] .github-inline-link img {
+  filter: invert(1);
+}
+
+html[data-theme="dark"] .repo-project-icon {
+  border-color: #090d20;
+  background: rgba(95, 145, 173, 0.35);
+  box-shadow: 4px 4px 0 #090d20;
+}
+
+html[data-theme="dark"] .language-fallback {
+  color: #d8eef0;
+  background: #294f78;
+  border-color: #090d20;
+}
+
+html[data-theme="dark"] .github-status {
+  color: #d8eef0;
+  text-shadow: 2px 2px 0 #090d20;
+}
+
 .continuous-pixel-world {
   width: 100%;
   height: 100%;
@@ -279,15 +338,58 @@ html[data-theme="dark"] .theme-toggle {
 }
 
 .trail-stop {
+  height: auto;
+  min-height: 100vh;
   justify-items: end;
   align-items: start;
   padding-top: 24vh;
+  padding-bottom: 64px;
 }
 
 .campground-stop {
   align-items: end;
   justify-items: start;
   padding-bottom: 17vh;
+}
+
+.pixel-footer {
+  position: relative;
+  z-index: 10;
+  min-height: 96px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 7vw;
+  color: var(--ink);
+  background: rgba(255, 248, 223, 0.92);
+  border-top: 5px solid var(--ink);
+  font-family: var(--font-pixelify-sans), monospace;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pixel-footer p {
+  margin: 0;
+}
+
+.pixel-footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.pixel-footer a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.pixel-footer a:hover,
+.pixel-footer a:focus-visible {
+  color: var(--orange);
 }
 
 .stop-card {
@@ -418,6 +520,7 @@ html[data-theme="dark"] .theme-toggle {
 .example-tags .skill-tag {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   white-space: nowrap;
 }
@@ -479,6 +582,9 @@ html[data-theme="dark"] .theme-toggle {
 }
 
 .example-tags li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 5px 7px;
   border: 2px solid var(--ink);
   background: #fffdf4;
@@ -489,8 +595,7 @@ html[data-theme="dark"] .theme-toggle {
 }
 
 .projects-stack {
-  width: 390px;
-  max-width: 86vw;
+  width: min(760px, 86vw);
   display: grid;
   justify-items: end;
   gap: 18px;
@@ -499,7 +604,8 @@ html[data-theme="dark"] .theme-toggle {
 }
 
 .projects-stack > .stop-card {
-  width: 100%;
+  width: 390px;
+  max-width: 100%;
   justify-self: end;
   box-sizing: border-box;
 }
@@ -558,7 +664,8 @@ html[data-theme="dark"] .theme-toggle {
 
 .repo-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 150px;
   justify-content: end;
   justify-items: stretch;
   gap: 18px;
@@ -573,7 +680,7 @@ html[data-theme="dark"] .theme-toggle {
   display: grid;
   gap: 6px;
   width: 100%;
-  min-height: 105px;
+  min-height: 0;
   padding: 16px 18px 18px;
   box-sizing: border-box;
   color: var(--ink);
@@ -582,6 +689,25 @@ html[data-theme="dark"] .theme-toggle {
   box-shadow: 10px 10px 0 var(--ink);
   backdrop-filter: blur(3px);
   text-decoration: none;
+}
+
+.repo-grid .repo-card:nth-child(1) {
+  grid-column: 5 / span 8;
+  grid-row: span 2;
+}
+
+.repo-grid .repo-card:nth-child(2) {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+.repo-grid .repo-card:nth-child(3) {
+  grid-column: 1 / span 4;
+  grid-row: 2;
+}
+
+.repo-grid .repo-card:nth-child(n + 4) {
+  grid-column: span 4;
 }
 
 .repo-card strong {
@@ -760,6 +886,30 @@ html[data-theme="dark"] .theme-toggle {
 
   .repo-grid {
     grid-template-columns: 1fr;
-    max-height: none;
+    grid-auto-rows: auto;
+  }
+
+  .repo-grid .repo-card:nth-child(n) {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 150px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .repo-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .repo-grid .repo-card:nth-child(1) {
+    grid-column: span 6;
+    grid-row: span 2;
+  }
+
+  .repo-grid .repo-card:nth-child(2),
+  .repo-grid .repo-card:nth-child(3),
+  .repo-grid .repo-card:nth-child(n + 4) {
+    grid-column: span 3;
+    grid-row: auto;
   }
 }
