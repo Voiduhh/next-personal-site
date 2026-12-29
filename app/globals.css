@@ -330,6 +330,7 @@ html[data-theme="dark"] .github-status {
   align-items: center;
   padding: 64px 7vw 0;
   pointer-events: none;
+  scroll-margin-top: 64px;
 }
 
 .summit-stop {
@@ -868,20 +869,61 @@ html[data-theme="dark"] .github-status {
   }
 
   .pixel-nav-link {
-    padding: 7px 6px;
-    font-size: 9px;
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
   }
 
   .journey-stop {
+    height: auto;
+    min-height: 100svh;
     padding-inline: 18px;
+    scroll-margin-top: 64px;
+  }
+
+  .summit-stop {
+    padding-top: 88px;
+    padding-bottom: 24px;
+  }
+
+  .trail-stop {
+    min-height: 100svh;
+    padding-top: 88px;
+    padding-bottom: 24px;
+  }
+
+  .campground-stop {
+    min-height: 100svh;
+    padding-bottom: 24px;
   }
 
   .stop-card {
-    max-width: 290px;
+    max-width: 100%;
   }
 
+  .about-stack,
   .projects-stack {
-    width: 86vw;
+    width: min(390px, 86vw);
+  }
+
+  .pixel-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 18px;
+  }
+
+  .pixel-footer-links {
+    flex-wrap: wrap;
+    gap: 14px;
   }
 
   .repo-grid {
