@@ -11,6 +11,15 @@ const pixelifySans = Pixelify_Sans({
 export const metadata: Metadata = {
   title: "Jacob's Personal Site",
   description: "A little next js site about me and my work.",
+  icons: {
+    icon: [
+      {
+        url: "/website_icon.png",
+        type: "image/png",
+        sizes: "144x144",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
