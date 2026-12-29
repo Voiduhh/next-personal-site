@@ -195,6 +195,9 @@ function RepositoryCard({ repository }: { repository: Repository }) {
 export default function GitHubProjects() {
   const [repositories, setRepositories] = useState<Repository[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
 
   useEffect(() => {
     const loadRepositories = async () => {
@@ -224,6 +227,53 @@ export default function GitHubProjects() {
     loadRepositories();
   }, []);
 
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || status !== "ready") return;
+
+    const updateScrollState = () => {
+      const maxScroll = grid.scrollWidth - grid.clientWidth;
+      setAtStart(grid.scrollLeft <= 1);
+      setAtEnd(maxScroll <= 1 || grid.scrollLeft >= maxScroll - 1);
+
+      const bounds = grid.getBoundingClientRect();
+      const cards = grid.querySelectorAll<HTMLElement>(".repo-card");
+      cards.forEach((card) => {
+        const cardBounds = card.getBoundingClientRect();
+        const visibleWidth = Math.max(
+          0,
+          Math.min(cardBounds.right, bounds.right) -
+            Math.max(cardBounds.left, bounds.left),
+        );
+        const visibleRatio = Math.min(1, visibleWidth / cardBounds.width);
+        card.style.opacity = `${0.35 + 0.65 * visibleRatio}`;
+      });
+    };
+
+    const frame = requestAnimationFrame(updateScrollState);
+    const resizeObserver = new ResizeObserver(updateScrollState);
+    resizeObserver.observe(grid);
+    grid.addEventListener("scroll", updateScrollState, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      grid.removeEventListener("scroll", updateScrollState);
+    };
+  }, [repositories, status]);
+
+  const moveCarousel = (direction: -1 | 1) => {
+    const grid = gridRef.current;
+    const card = grid?.querySelector<HTMLElement>(".repo-card");
+    if (!grid || !card) return;
+
+    const gap = 18;
+    grid.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: "smooth",
+    });
+  };
+
   return (
     <div className="github-projects">
       {status === "loading" ? (
@@ -234,10 +284,32 @@ export default function GitHubProjects() {
       ) : null}
 
       {status === "ready" ? (
-        <div className="repo-grid">
-          {repositories.map((repository) => (
-            <RepositoryCard key={repository.id} repository={repository} />
-          ))}
+        <div className="repo-carousel">
+          <div className="repo-scroll-viewport">
+            <div ref={gridRef} className="repo-grid">
+              {repositories.map((repository) => (
+                <RepositoryCard key={repository.id} repository={repository} />
+              ))}
+            </div>
+          </div>
+          <div className="repo-controls" aria-label="Repository carousel controls">
+            <button
+              type="button"
+              onClick={() => moveCarousel(-1)}
+              disabled={atStart}
+              aria-label="Scroll repositories left"
+            >
+              &larr;
+            </button>
+            <button
+              type="button"
+              onClick={() => moveCarousel(1)}
+              disabled={atEnd}
+              aria-label="Scroll repositories right"
+            >
+              &rarr;
+            </button>
+          </div>
         </div>
       ) : null}
     </div>
