@@ -151,8 +151,8 @@ export default function JourneyPage() {
           eyebrow="Contact me"
           title="Let's talk."
           description={
-            <a className="contact-link" href="mailto:jpik98@yahoo.com">
-              jpik98@yahoo.com
+            <a className="contact-link" href="mailto:mail@voiduh.dev">
+              mail@voiduh.dev
             </a>
           }
           className="personal-card"
@@ -174,7 +174,7 @@ export default function JourneyPage() {
           <a href="https://github.com/voiduhh" target="_blank" rel="noreferrer">
             GitHub
           </a>
-          <a href="mailto:jpik98@yahoo.com">Email</a>
+          <a href="mailto:mail@voiduh.dev">Email</a>
         </div>
       </footer>
     </main>
