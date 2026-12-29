@@ -50,6 +50,7 @@ export default function PixelJourney() {
 
     const image = new Image();
     imageRef.current = image;
+    let animationFrame = 0;
 
     const draw = () => {
       const context = canvas.getContext("2d");
@@ -71,9 +72,28 @@ export default function PixelJourney() {
       context.imageSmoothingEnabled = false;
       context.clearRect(0, 0, width, height);
 
-      const scale = Math.max(
-        width / image.naturalWidth,
-        height / image.naturalHeight,
+      context.filter = "blur(24px)";
+      context.globalAlpha = 0.9;
+      context.drawImage(
+        image,
+        0,
+        0,
+        image.naturalWidth,
+        image.naturalHeight,
+        0,
+        0,
+        width,
+        height,
+      );
+      context.filter = "none";
+      context.globalAlpha = 1;
+
+      const scale = Math.min(
+        Math.max(
+          width / image.naturalWidth,
+          height / image.naturalHeight,
+        ),
+        1.25,
       );
       const drawWidth = image.naturalWidth * scale;
       const drawHeight = image.naturalHeight * scale;
@@ -94,7 +114,10 @@ export default function PixelJourney() {
       );
     };
 
-    const scheduleDraw = () => requestAnimationFrame(draw);
+    const scheduleDraw = () => {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = window.requestAnimationFrame(draw);
+    };
     image.onload = scheduleDraw;
     image.src =
       theme === "dark"
@@ -106,6 +129,8 @@ export default function PixelJourney() {
     window.addEventListener("scroll", scrollDraw, { passive: true });
 
     return () => {
+      image.onload = null;
+      window.cancelAnimationFrame(animationFrame);
       window.removeEventListener("resize", scheduleDraw);
       window.removeEventListener("scroll", scrollDraw);
     };

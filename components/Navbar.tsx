@@ -13,24 +13,14 @@ export default function Navbar() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initialTheme =
-      savedTheme === "dark" || savedTheme === "light"
-        ? savedTheme
-        : preferredDark
-          ? "dark"
-          : "light";
-
-    document.documentElement.dataset.theme = initialTheme;
-    const frame = window.requestAnimationFrame(() => setTheme(initialTheme));
+    document.documentElement.dataset.theme = "light";
+    const frame = window.requestAnimationFrame(() => setTheme("light"));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
-    localStorage.setItem("theme", nextTheme);
     setTheme(nextTheme);
   };
 
