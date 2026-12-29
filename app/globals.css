@@ -53,7 +53,12 @@ html {
 .pixel-journey {
   position: fixed;
   z-index: 0;
-  inset: 64px 0 0;
+  top: 64px;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  height: calc(100vh - 64px);
+  height: calc(100lvh - 64px);
   overflow: hidden;
   background: #77c5d8;
   pointer-events: none;
