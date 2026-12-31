@@ -9,6 +9,40 @@
   --orange: #ed7038;
 }
 
+.pixel-card-link {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform 100ms steps(2),
+    box-shadow 100ms steps(2),
+    background-color 100ms steps(2);
+}
+
+.pixel-card-link:hover,
+.pixel-card-link:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 13px 13px 0 var(--ink);
+  background: rgba(255, 214, 74, 0.88);
+  outline: none;
+}
+
+.pixel-card-link-affordance {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin-top: 16px;
+  padding: 5px 8px;
+  color: var(--cream);
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -16,11 +50,48 @@
   --font-mono: var(--font-pixelify-sans);
 }
 
+.repo-card:hover,
+.repo-card:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 13px 13px 0 var(--ink);
+  background: rgba(255, 214, 74, 0.88);
+  outline: none;
+}
+
+.repo-card-link-affordance {
+  width: fit-content;
+  margin-top: 4px;
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #77c5d8;
     --foreground: #17243a;
   }
+
+}
+
+html[data-theme="dark"] .pixel-card-link:hover,
+html[data-theme="dark"] .pixel-card-link:focus-visible,
+html[data-theme="dark"] .repo-card:hover,
+html[data-theme="dark"] .repo-card:focus-visible {
+  background: #d69a53;
+  box-shadow: 13px 13px 0 #090d20;
+}
+
+html[data-theme="dark"] .pixel-card-link-affordance {
+  color: #090d20;
+  background: #d69a53;
+  border-color: #090d20;
+}
+
+html[data-theme="dark"] .repo-card-link-affordance {
+  color: #d69a53;
 }
 
 body {

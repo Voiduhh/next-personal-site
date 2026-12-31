@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { PointerEvent, ReactNode } from "react";
+import { usePointerTilt } from "../hooks/usePointerTilt";
 
 type PixelTag = string | {
   label: string;
@@ -16,6 +17,10 @@ type PixelCardProps = {
   tags?: PixelTag[];
   className?: string;
   titleTag?: "h1" | "h2";
+  href?: string;
+  linkLabel?: string;
+  target?: "_blank";
+  rel?: string;
 };
 
 export default function PixelCard({
@@ -25,8 +30,13 @@ export default function PixelCard({
   tags,
   className = "",
   titleTag = "h2",
+  href,
+  linkLabel = "Open link",
+  target,
+  rel,
 }: PixelCardProps) {
   const Title = titleTag;
+  const tilt = usePointerTilt();
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType === "touch") return;
@@ -44,12 +54,8 @@ export default function PixelCard({
     event.currentTarget.style.setProperty("--card-glint-y", "50%");
   };
 
-  return (
-    <article
-      className={`stop-card pixel-card ${className}`}
-      onPointerMove={onPointerMove}
-      onPointerLeave={resetPointer}
-    >
+  const content = (
+    <>
       <span className="pixel-card-glint" aria-hidden="true" />
       <p>{eyebrow}</p>
       <Title>{title}</Title>
@@ -61,22 +67,8 @@ export default function PixelCard({
             return (
             <li
               key={label}
-              onPointerMove={(event) => {
-                if (event.pointerType === "touch") return;
-                const bounds = event.currentTarget.getBoundingClientRect();
-                const x = (event.clientX - bounds.left) / bounds.width;
-                const y = (event.clientY - bounds.top) / bounds.height;
-                event.currentTarget.style.setProperty("--tag-rotate-x", `${(0.5 - y) * 10}deg`);
-                event.currentTarget.style.setProperty("--tag-rotate-y", `${(x - 0.5) * 12}deg`);
-                event.currentTarget.style.setProperty("--tag-glint-x", `${x * 100}%`);
-                event.currentTarget.style.setProperty("--tag-glint-y", `${y * 100}%`);
-              }}
-              onPointerLeave={(event) => {
-                event.currentTarget.style.setProperty("--tag-rotate-x", "0deg");
-                event.currentTarget.style.setProperty("--tag-rotate-y", "0deg");
-                event.currentTarget.style.setProperty("--tag-glint-x", "50%");
-                event.currentTarget.style.setProperty("--tag-glint-y", "50%");
-              }}
+              onPointerMove={tilt.onPointerMove}
+              onPointerLeave={tilt.onPointerLeave}
             >
               <span className={typeof tag === "string" ? undefined : "skill-tag"}>
                 {typeof tag === "string" ? (
@@ -100,6 +92,34 @@ export default function PixelCard({
           })}
         </ul>
       ) : null}
+      {href ? (
+        <span className="pixel-card-link-affordance">
+          {linkLabel} <span aria-hidden="true">↗</span>
+        </span>
+      ) : null}
+    </>
+  );
+
+  const cardClassName = `stop-card pixel-card ${href ? "pixel-card-link" : ""} ${className}`;
+
+  return href ? (
+    <a
+      className={cardClassName}
+      href={href}
+      target={target}
+      rel={rel}
+      onPointerMove={onPointerMove}
+      onPointerLeave={resetPointer}
+    >
+      {content}
+    </a>
+  ) : (
+    <article
+      className={cardClassName}
+      onPointerMove={onPointerMove}
+      onPointerLeave={resetPointer}
+    >
+      {content}
     </article>
   );
 }

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import HorizontalCarousel from "./HorizontalCarousel";
+import { usePointerTilt } from "../hooks/usePointerTilt";
 
 type Repository = {
   id: number;
@@ -68,6 +70,7 @@ const projectIconExtensions = [
 ];
 
 function RepositoryCard({ repository }: { repository: Repository }) {
+  const tilt = usePointerTilt();
   const cardRef = useRef<HTMLAnchorElement>(null);
   const [projectIcon, setProjectIcon] = useState<string | null>(null);
   const [iconRequested, setIconRequested] = useState(false);
@@ -152,34 +155,8 @@ function RepositoryCard({ repository }: { repository: Repository }) {
       <small className="repo-meta">
         <span
           className="repo-language"
-          onPointerMove={(event) => {
-            if (event.pointerType === "touch") return;
-            const bounds = event.currentTarget.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width;
-            const y = (event.clientY - bounds.top) / bounds.height;
-            event.currentTarget.style.setProperty(
-              "--tag-rotate-x",
-              `${(0.5 - y) * 10}deg`,
-            );
-            event.currentTarget.style.setProperty(
-              "--tag-rotate-y",
-              `${(x - 0.5) * 12}deg`,
-            );
-            event.currentTarget.style.setProperty(
-              "--tag-glint-x",
-              `${x * 100}%`,
-            );
-            event.currentTarget.style.setProperty(
-              "--tag-glint-y",
-              `${y * 100}%`,
-            );
-          }}
-          onPointerLeave={(event) => {
-            event.currentTarget.style.setProperty("--tag-rotate-x", "0deg");
-            event.currentTarget.style.setProperty("--tag-rotate-y", "0deg");
-            event.currentTarget.style.setProperty("--tag-glint-x", "50%");
-            event.currentTarget.style.setProperty("--tag-glint-y", "50%");
-          }}
+          onPointerMove={tilt.onPointerMove}
+          onPointerLeave={tilt.onPointerLeave}
         >
           <LanguageIcon language={repository.language} />
           <span>{repository.language || "Other"}</span>
@@ -188,6 +165,9 @@ function RepositoryCard({ repository }: { repository: Repository }) {
           ? ` · ★ ${repository.stargazers_count}`
           : ""}
       </small>
+      <span className="repo-card-link-affordance" aria-hidden="true">
+        Open repository ↗
+      </span>
     </a>
   );
 }
@@ -195,9 +175,6 @@ function RepositoryCard({ repository }: { repository: Repository }) {
 export default function GitHubProjects() {
   const [repositories, setRepositories] = useState<Repository[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
 
   useEffect(() => {
     const loadRepositories = async () => {
@@ -228,14 +205,10 @@ export default function GitHubProjects() {
   }, []);
 
   useEffect(() => {
-    const grid = gridRef.current;
+    const grid = document.querySelector<HTMLDivElement>(".repo-grid");
     if (!grid || status !== "ready") return;
 
     const updateScrollState = () => {
-      const maxScroll = grid.scrollWidth - grid.clientWidth;
-      setAtStart(grid.scrollLeft <= 1);
-      setAtEnd(maxScroll <= 1 || grid.scrollLeft >= maxScroll - 1);
-
       const bounds = grid.getBoundingClientRect();
       const cards = grid.querySelectorAll<HTMLElement>(".repo-card");
       cards.forEach((card) => {
@@ -262,18 +235,6 @@ export default function GitHubProjects() {
     };
   }, [repositories, status]);
 
-  const moveCarousel = (direction: -1 | 1) => {
-    const grid = gridRef.current;
-    const card = grid?.querySelector<HTMLElement>(".repo-card");
-    if (!grid || !card) return;
-
-    const gap = 18;
-    grid.scrollBy({
-      left: direction * (card.getBoundingClientRect().width + gap),
-      behavior: "smooth",
-    });
-  };
-
   return (
     <div className="github-projects">
       {status === "loading" ? (
@@ -284,33 +245,21 @@ export default function GitHubProjects() {
       ) : null}
 
       {status === "ready" ? (
-        <div className="repo-carousel">
-          <div className="repo-scroll-viewport">
-            <div ref={gridRef} className="repo-grid">
-              {repositories.map((repository) => (
-                <RepositoryCard key={repository.id} repository={repository} />
-              ))}
-            </div>
+        <HorizontalCarousel
+          className="repo-carousel"
+          viewportClassName="repo-scroll-viewport"
+          controlsClassName="repo-controls"
+          itemSelector=".repo-card"
+          scrollSelector=".repo-grid"
+          previousLabel="Scroll repositories left"
+          nextLabel="Scroll repositories right"
+        >
+          <div className="repo-grid">
+            {repositories.map((repository) => (
+              <RepositoryCard key={repository.id} repository={repository} />
+            ))}
           </div>
-          <div className="repo-controls" aria-label="Repository carousel controls">
-            <button
-              type="button"
-              onClick={() => moveCarousel(-1)}
-              disabled={atStart}
-              aria-label="Scroll repositories left"
-            >
-              &larr;
-            </button>
-            <button
-              type="button"
-              onClick={() => moveCarousel(1)}
-              disabled={atEnd}
-              aria-label="Scroll repositories right"
-            >
-              &rarr;
-            </button>
-          </div>
-        </div>
+        </HorizontalCarousel>
       ) : null}
     </div>
   );

@@ -1,18 +1,9 @@
-"use client";
-
-import Image from "next/image";
-import { useEffect, useState } from "react";
 import PixelJourney from "./PixelJourney";
 import PixelCard from "./PixelCard";
 import GitHubProjects from "./GitHubProjects";
+import Footer from "./Footer";
 
 export default function JourneyPage() {
-  const [currentYear, setCurrentYear] = useState(2026);
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
-
   return (
     <main className="journey-page">
       <PixelJourney />
@@ -115,28 +106,7 @@ export default function JourneyPage() {
           <PixelCard
             eyebrow="Projects"
             title="Selected work."
-            description={
-              <>
-                Explore my public repositories on{" "}
-                <a
-                  className="github-inline-link"
-                  href="https://github.com/voiduhh"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Image
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
-                    alt=""
-                    width="16"
-                    height="16"
-                    unoptimized
-                    aria-hidden="true"
-                  />
-                  <span>GitHub</span>
-                </a>
-                .
-              </>
-            }
+            description="Explore my public repositories on GitHub by clicking the repo cards."
             className="personal-card"
           />
           <GitHubProjects />
@@ -150,33 +120,13 @@ export default function JourneyPage() {
         <PixelCard
           eyebrow="Contact me"
           title="Let's talk."
-          description={
-            <a className="contact-link" href="mailto:mail@voiduh.dev">
-              mail@voiduh.dev
-            </a>
-          }
+          description="mail@voiduh.dev"
           className="personal-card"
+          href="mailto:mail@voiduh.dev"
+          linkLabel="Send email"
         />
       </section>
-      <footer className="pixel-footer">
-        <p>© {currentYear} Jacob Pikul</p>
-        <p className="pixel-footer-credit">
-          Background imagery:{" "}
-          <a
-            href="https://www.lakeohara.com/lodge-dine"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Lake O'Hara Lodge
-          </a>
-        </p>
-        <div className="pixel-footer-links">
-          <a href="https://github.com/voiduhh" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a href="mailto:mail@voiduh.dev">Email</a>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }
